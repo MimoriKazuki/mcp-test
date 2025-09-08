@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running For Change</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Roboto+Mono:wght@400;500&family=Roboto+Flex:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #000000;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Hero Section */
+        .hero {
+            width: 100%;
+            height: 700px;
+            background-image: url('./assets/2500fa512f553793f43f7c10fdff0632a7d9ddcc.png');
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            background-blend-mode: overlay;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .content-wrapper {
+            max-width: 1600px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 540px;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+        
+        nav .logo {
+            font-family: 'Righteous', cursive;
+            font-size: 26px;
+            letter-spacing: -0.78px;
+            line-height: 0.9;
+            flex: 1;
+        }
+        
+        nav .running {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        nav .running-text {
+            font-family: 'Righteous', cursive;
+            font-size: 26px;
+            letter-spacing: -0.78px;
+            line-height: 0.9;
+            width: 93px;
+        }
+        
+        nav .menu-items {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            text-align: right;
+        }
+        
+        nav .menu-items div {
+            font-family: 'Righteous', cursive;
+            font-size: 26px;
+            letter-spacing: -0.78px;
+            line-height: 0.9;
+        }
+        
+        nav .menu-items div:last-child {
+            text-decoration: underline;
+        }
+        
+        /* Hero Base Section */
+        .base {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .meta {
+            background-color: rgba(29, 29, 29, 0.9);
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            gap: 40px;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+            letter-spacing: -0.42px;
+            line-height: 0.9;
+        }
+        
+        .meta-item h2 {
+            font-weight: normal;
+            font-size: 14px;
+        }
+        
+        .btn-register {
+            background-color: #95FF8D;
+            color: #000000;
+            padding: 12px 19px;
+            border-radius: 24.5px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: -0.48px;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+        }
+        
+        .btn-register span {
+            opacity: 0.6;
+        }
+        
+        /* Stride Together Section */
+        .stride-together {
+            width: 100%;
+            height: 700px;
+            background-image: url('./assets/c914322f6591b1ed705dd6c4371211ab4bc30da7.png');
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            background-blend-mode: overlay;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+        }
+        
+        .stride-inner {
+            max-width: 1600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+        
+        .stride-content {
+            background-color: rgba(29, 29, 29, 0.9);
+            padding: 32px 16px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stride-content h3 {
+            font-family: 'Righteous', cursive;
+            font-size: 120px;
+            letter-spacing: -3.6px;
+            line-height: 0.9;
+            text-align: center;
+        }
+        
+        .stride-content p {
+            font-family: 'Roboto Flex', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: -0.36px;
+            line-height: 1.4;
+            text-align: center;
+            width: 318px;
+        }
+        
+        .btn-secondary {
+            background-color: #404040;
+            color: #95FF8D;
+            padding: 12px 19px;
+            border-radius: 24.5px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: -0.48px;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: underline;
+            height: 36px;
+        }
+        
+        .arrow-icon {
+            width: 11.28px;
+            height: 11.28px;
+        }
+        
+        /* 50/50 Section */
+        .fifty-fifty {
+            display: flex;
+            width: 100%;
+            height: 800px;
+        }
+        
+        .fifty-fifty-left {
+            flex: 1;
+            background-image: url('./assets/965068408d13b0ee5b5b9a0863a7d028453be398.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 75px;
+        }
+        
+        .fifty-fifty-right {
+            flex: 1;
+            background-color: #202020;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fifty-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .fifty-content h3 {
+            font-family: 'Righteous', cursive;
+            font-size: 120px;
+            letter-spacing: -3.6px;
+            line-height: 0.9;
+        }
+        
+        .fifty-content p {
+            font-family: 'Roboto Flex', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: -0.36px;
+            line-height: 1.4;
+        }
+        
+        .fifty-fifty-left .fifty-content p {
+            color: #FFFFFF;
+        }
+        
+        .fifty-fifty-right .fifty-content h3 {
+            width: 456px;
+        }
+        
+        .fifty-fifty-right .fifty-content p {
+            color: #999999;
+            width: 290px;
+        }
+        
+        .btn-about {
+            background-color: #95FF8D;
+            color: #000000;
+            padding: 12px 19px;
+            border-radius: 24.5px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: -0.48px;
+            line-height: 1.4;
+            height: 36px;
+        }
+        
+        .btn-about span {
+            opacity: 0.6;
+        }
+        
+        /* Mission Section */
+        .mission {
+            width: 100%;
+            height: 700px;
+            background-color: #95FF8D;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .mission-inner {
+            max-width: 1600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 477px;
+        }
+        
+        .mission p {
+            font-family: 'Roboto Flex', sans-serif;
+            font-weight: 600;
+            font-size: 48px;
+            letter-spacing: -1.44px;
+            line-height: 1;
+            color: #202020;
+            width: 1160px;
+        }
+        
+        .mission .btn-secondary {
+            background-color: #404040;
+            width: fit-content;
+        }
+        
+        /* Footer */
+        footer {
+            width: 100%;
+            height: 700px;
+            background-image: url('./assets/6da9db10e7b7ebe34bc0f07c9a79a95b93b84cc7.png');
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(0, 0, 0, 0.6);
+            background-blend-mode: overlay;
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer-inner {
+            max-width: 1600px;
+            width: 100%;
+            height: 640px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer-lead {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-trail {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+            letter-spacing: -0.42px;
+            line-height: 0.9;
+            width: 200px;
+        }
+        
+        .footer-meta a {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+        
+        .socials {
+            position: relative;
+            height: 47px;
+        }
+        
+        .socials p {
+            font-size: 14px;
+            letter-spacing: -0.42px;
+            line-height: 0.9;
+            position: absolute;
+            top: 6.5px;
+            transform: translateY(-50%);
+        }
+        
+        .social-logos {
+            position: absolute;
+            top: 23px;
+            display: flex;
+            gap: 8px;
+        }
+        
+        .social-logos a {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+        
+        .social-logos img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .footer-content-text {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+            letter-spacing: -0.42px;
+            line-height: 0.9;
+        }
+        
+        .footer-content-text p:last-child {
+            width: 367px;
+        }
+        
+        .footer-title {
+            font-family: 'Righteous', cursive;
+            font-size: 131.5px;
+            letter-spacing: -3.945px;
+            line-height: 0.9;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="content-wrapper">
+                <nav>
+                    <div class="logo">Home</div>
+                    <div class="running">
+                        <div class="running-text">Running for Change</div>
+                    </div>
+                    <div class="menu-items">
+                        <div>About Us</div>
+                        <div>Events</div>
+                    </div>
+                </nav>
+                
+                <div class="base">
+                    <div class="meta">
+                        <div class="meta-item">
+                            <h2>Location:</h2>
+                            <p>Green Bay Trail, Glencoe, IL</p>
+                        </div>
+                        <div class="meta-item">
+                            <h2>Date</h2>
+                            <p>May 12, 2025</p>
+                        </div>
+                        <div class="meta-item">
+                            <h2>Time</h2>
+                            <p>6AM - NOON</p>
+                        </div>
+                    </div>
+                    <button class="btn-register">
+                        <span>REGISTER</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <main>
+            <!-- Stride Together Section -->
+            <div class="stride-together">
+                <div class="stride-inner">
+                    <div class="stride-content">
+                        <h3>Stride Together, Shape Tomorrow.</h3>
+                        <p>Ditch the gridlock and embrace the open road. Run, donate, or bring the vibe as we create pathways for a healthier, more connected community, one step at a time.</p>
+                        <a href="https://www.figma.com/sites" class="btn-secondary">
+                            NEWSLETTER
+                            <img src="./assets/612d38721978884dd35be9ce01e6c75ee9d3a184.svg" alt="" class="arrow-icon">
+                        </a>
+                    </div>
+                    <div style="height: 36px;"></div>
+                </div>
+            </div>
+            
+            <!-- 50/50 Section -->
+            <div class="fifty-fifty">
+                <div class="fifty-fifty-left">
+                    <div class="fifty-content">
+                        <div>
+                            <h3>30K Raised</h3>
+                            <p>By North Shore residents</p>
+                        </div>
+                        <button class="btn-about">
+                            <span>ABOUT US</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="fifty-fifty-right">
+                    <div class="fifty-content">
+                        <div>
+                            <h3>Don't Miss a Step</h3>
+                            <p>Get the latest updates and details about the event.</p>
+                        </div>
+                        <a href="https://www.figma.com/sites" class="btn-secondary">
+                            NEWSLETTER
+                            <img src="./assets/612d38721978884dd35be9ce01e6c75ee9d3a184.svg" alt="" class="arrow-icon">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mission Section -->
+            <div class="mission">
+                <div class="mission-inner">
+                    <p>Our mission is to improve suburban quality of life by reducing car dependency and promoting active transportation.</p>
+                    <a href="#" class="btn-secondary">
+                        REGISTER
+                        <img src="./assets/612d38721978884dd35be9ce01e6c75ee9d3a184.svg" alt="" class="arrow-icon">
+                    </a>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-content">
+                    <div class="footer-lead">
+                        <div class="footer-meta">
+                            <p>Email</p>
+                            <a href="mailto:hello@figma.com">hello@figma.com</a>
+                        </div>
+                        <div class="footer-meta">
+                            <p>Sponsorship</p>
+                            <a href="mailto:hello@figma.com">hello@figma.com</a>
+                        </div>
+                    </div>
+                    <div class="footer-trail">
+                        <div class="socials">
+                            <p>Socials</p>
+                            <div class="social-logos">
+                                <a href="https://www.instagram.com/figma/">
+                                    <img src="./assets/0ff2341d8a05352dabfa97d6a575df1eea98fb09.svg" alt="Instagram">
+                                </a>
+                                <a href="https://x.com/figma">
+                                    <img src="./assets/b09f53cd3db7e2e2e76c56e974685552c62e4f47.svg" alt="X">
+                                </a>
+                                <a href="https://www.facebook.com/figmadesign/">
+                                    <img src="./assets/e520c7a3cbcb333b09ba843a772ee256c3595de8.svg" alt="Facebook">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="footer-content-text">
+                            <p>New Fundraiser</p>
+                            <p>Running for Change is a 501(c)(3) non-profit organization. Contributions are tax-deductible to the extent permitted by law.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-title">Running For Change</div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
